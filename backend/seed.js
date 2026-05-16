@@ -1,0 +1,26 @@
+require('dotenv').config();
+const mongoose = require('mongoose');
+
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce_db')
+  .then(async () => {
+    console.log('Connected to MongoDB');
+    const db = mongoose.connection.db;
+    await db.collection('products').deleteMany({});
+    await db.collection('products').insertMany([
+      { name: "Classic White Shirt", description: "Premium cotton formal shirt for everyday wear.", price: 899, originalPrice: 1299, category: "Men", images: ["https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400"], stock: 50, brand: "FormalEdge", rating: 4.3, numReviews: 28, featured: true, tags: ["formal","cotton"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Slim Fit Chinos", description: "Comfortable slim fit chinos perfect for casual and semi-formal occasions.", price: 1299, originalPrice: 1899, category: "Men", images: ["https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400"], stock: 35, brand: "UrbanStyle", rating: 4.1, numReviews: 19, featured: false, tags: ["casual","chinos"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Floral Midi Dress", description: "Beautiful floral print dress perfect for summer outings.", price: 1299, originalPrice: 1999, category: "Women", images: ["https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400"], stock: 30, brand: "BloomWear", rating: 4.6, numReviews: 45, featured: true, tags: ["summer","floral"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Women Kurti Set", description: "Elegant cotton kurti with palazzo pants for traditional occasions.", price: 999, originalPrice: 1499, category: "Women", images: ["https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400"], stock: 40, brand: "EthnicVibe", rating: 4.4, numReviews: 33, featured: false, tags: ["ethnic","cotton"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Kids Dinosaur Tee", description: "Fun and colourful dinosaur print t-shirt for kids aged 3-10.", price: 399, originalPrice: 599, category: "Kids", images: ["https://images.unsplash.com/photo-1519278409-1f56fdda7fe5?w=400"], stock: 80, brand: "TinyTrends", rating: 4.8, numReviews: 62, featured: true, tags: ["kids","fun"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Kids Jeans", description: "Durable stretch denim jeans for active kids.", price: 699, originalPrice: 999, category: "Kids", images: ["https://images.unsplash.com/photo-1519340333755-56e9c1d04579?w=400"], stock: 55, brand: "TinyTrends", rating: 4.2, numReviews: 24, featured: false, tags: ["denim","kids"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Wireless Bluetooth Earbuds", description: "True wireless earbuds with 24hr battery life and active noise cancellation.", price: 2499, originalPrice: 3999, category: "Electronics", images: ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400"], stock: 25, brand: "SoundPro", rating: 4.4, numReviews: 89, featured: true, tags: ["audio","wireless"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Smart Watch", description: "Feature-packed smartwatch with health tracking and 7-day battery.", price: 4999, originalPrice: 7999, category: "Electronics", images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"], stock: 15, brand: "TechWear", rating: 4.5, numReviews: 56, featured: true, tags: ["watch","smart"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Running Sneakers", description: "Lightweight and breathable running shoes for daily training.", price: 2999, originalPrice: 4499, category: "Shoes", images: ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"], stock: 40, brand: "SpeedRun", rating: 4.5, numReviews: 73, featured: true, tags: ["sports","running"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Leather Loafers", description: "Classic genuine leather loafers for formal and casual wear.", price: 3499, originalPrice: 4999, category: "Shoes", images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400"], stock: 20, brand: "LeatherCo", rating: 4.3, numReviews: 41, featured: false, tags: ["leather","formal"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Leather Wallet", description: "Slim genuine leather bifold wallet with RFID blocking technology.", price: 799, originalPrice: 1199, category: "Other", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=400"], stock: 60, brand: "LeatherCo", rating: 4.2, numReviews: 31, featured: false, tags: ["leather","accessory"], createdAt: new Date(), updatedAt: new Date() },
+      { name: "Canvas Backpack", description: "Durable canvas backpack with laptop compartment and multiple pockets.", price: 1599, originalPrice: 2299, category: "Other", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"], stock: 35, brand: "TravelGear", rating: 4.6, numReviews: 48, featured: true, tags: ["bag","travel"], createdAt: new Date(), updatedAt: new Date() },
+    ]);
+    console.log('✅ Seeded 12 products successfully!');
+    process.exit(0);
+  })
+  .catch(err => { console.error('Error:', err.message); process.exit(1); });
